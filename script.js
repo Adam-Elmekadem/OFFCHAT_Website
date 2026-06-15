@@ -130,46 +130,69 @@
 })();
 
 
-/* ── Load Release Info ──────────────────────────────── */
+/* ── Load Release Info from GitHub API ──────────────── */
 (function () {
-  fetch('release-info.json')
-    .then(r => r.json())
-    .then(data => {
-      const version = data.version ?? 'v1.0.0';
-      const win     = data.windows ?? {};
-      const date    = data.released_at
-        ? new Date(data.released_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-        : '—';
+  // Source code repo — change if you rename it
+  const SOURCE_REPO = 'Adam-Elmekadem/OFFCHAT';
+  const API_URL     = `https://api.github.com/repos/${SOURCE_REPO}/releases/latest`;
+  const RELEASES_URL = `https://github.com/${SOURCE_REPO}/releases`;
 
-      // Nav badge
-      const badge = document.getElementById('hero-version');
-      if (badge) badge.textContent = version;
+  function applyRelease(version, exeUrl, releasedAt, releasePageUrl) {
+    const date = releasedAt
+      ? new Date(releasedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+      : '—';
 
-      // Win download card
-      const dlBtn = document.getElementById('dl-win-btn');
-      if (dlBtn && win.url) dlBtn.href = win.url;
+    const badge = document.getElementById('hero-version');
+    if (badge) badge.textContent = version;
 
-      const dlVer = document.getElementById('dl-win-version');
-      if (dlVer) dlVer.textContent = version;
+    const heroBtnWin = document.getElementById('hero-win-btn');
+    if (heroBtnWin && exeUrl) heroBtnWin.href = exeUrl;
 
-      const dlDate = document.getElementById('dl-win-date');
-      if (dlDate) dlDate.textContent = date;
+    const dlBtn = document.getElementById('dl-win-btn');
+    if (dlBtn && exeUrl) dlBtn.href = exeUrl;
 
-      // Hero CTA
-      const heroBtnWin = document.getElementById('hero-win-btn');
-      if (heroBtnWin && win.url) heroBtnWin.href = win.url;
+    const dlVer = document.getElementById('dl-win-version');
+    if (dlVer) dlVer.textContent = version;
 
-      // Release strip
-      const strip = document.getElementById('release-strip');
-      const tag   = document.getElementById('release-tag');
-      const link  = document.getElementById('release-link');
-      if (strip && data.github_releases_url) {
-        strip.style.display = 'inline-flex';
-        if (tag)  tag.textContent = version;
-        if (link) link.href = data.github_releases_url;
-      }
+    const dlDate = document.getElementById('dl-win-date');
+    if (dlDate) dlDate.textContent = date;
+
+    const strip = document.getElementById('release-strip');
+    const tag   = document.getElementById('release-tag');
+    const link  = document.getElementById('release-link');
+    if (strip) {
+      strip.style.display = 'inline-flex';
+      if (tag)  tag.textContent  = version;
+      if (link) link.href        = releasePageUrl ?? RELEASES_URL;
+    }
+  }
+
+  // Try live GitHub API first
+  fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(release => {
+      const exeAsset = (release.assets ?? []).find(a => a.name.endsWith('.exe'));
+      applyRelease(
+        release.tag_name,
+        exeAsset?.browser_download_url ?? null,
+        release.published_at,
+        release.html_url,
+      );
     })
-    .catch(() => { /* local dev: silently ignore missing release-info.json */ });
+    .catch(() => {
+      // Fallback: read local release-info.json (works during local dev / before first release)
+      fetch('release-info.json')
+        .then(r => r.json())
+        .then(data => {
+          applyRelease(
+            data.version ?? 'v1.0.0',
+            data.windows?.url ?? null,
+            data.released_at ?? null,
+            data.github_releases_url ?? RELEASES_URL,
+          );
+        })
+        .catch(() => { /* static fallback: UI shows defaults */ });
+    });
 })();
 
 
