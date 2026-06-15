@@ -1,0 +1,14 @@
+{
+  "version": "v1.0.0",
+  "released_at": "2026-06-15T00:00:00Z",
+  "github_releases_url": "https://github.com/YOUR_USERNAME/offchat/releases",
+  "windows": {
+    "url": "https://github.com/YOUR_USERNAME/offchat/releases/download/v1.0.0/offchat-win-x64.exe",
+    "available": true,
+    "size_mb": 0
+  },
+  "android": {
+    "url": null,
+    "available": false
+  }
+}

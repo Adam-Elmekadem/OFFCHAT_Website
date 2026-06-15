@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFFCHAT — Offline Terminal Messenger</title>
+  <meta name="description" content="Chat without the internet. Encrypted P2P messaging over LAN, Bluetooth, and mesh networks." />
+  <meta property="og:title" content="OFFCHAT — Offline Terminal Messenger" />
+  <meta property="og:description" content="No server. No internet. End-to-end encrypted. Terminal-first." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <span class="nav-prompt">~/</span><span class="nav-name">offchat</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#download">Download</a>
+    <a href="#quickstart">Quick&nbsp;Start</a>
+    <a href="https://github.com" target="_blank" rel="noopener" class="nav-github">
+      GitHub&nbsp;↗
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span id="hero-version">v1.0.0</span>
+      <span class="badge-sep">·</span>
+      <span>Open Source · MIT</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="glitch" data-text="OFFCHAT">OFFCHAT</span>
+    </h1>
+    <p class="hero-sub">
+      Offline Terminal Messenger.<br />
+      No server. No internet. <em>Just peers.</em>
+    </p>
+
+    <div class="hero-pills">
+      <span class="pill green">🔐 ChaCha20-Poly1305</span>
+      <span class="pill cyan">⚡ LAN / Mesh</span>
+      <span class="pill yellow">⌨ Terminal-first</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#download" class="btn btn-primary" id="hero-win-btn">
+        <span class="btn-icon">⊞</span> Download for Windows
+      </a>
+      <a href="#download" class="btn btn-outline">
+        <span class="btn-icon">⊕</span> Android APK
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="terminal-window">
+      <div class="terminal-bar">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <span class="terminal-bar-title">offchat — adam</span>
+      </div>
+      <div class="terminal-body" id="term-demo">
+        <span class="cursor-init">█</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-header">
+    <span class="section-label">// features</span>
+    <h2 class="section-title">Built for the edge of connectivity</h2>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-glyph">[⚡]</div>
+      <h3>Offline First</h3>
+      <p>Core messaging works with zero internet. Peers find each other automatically on the local network.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-glyph">[🔐]</div>
+      <h3>Always Encrypted</h3>
+      <p>X25519 key exchange + ChaCha20-Poly1305 on every message. Forward secrecy. No plaintext, ever.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-glyph">[⌨]</div>
+      <h3>Terminal Native</h3>
+      <p>Slash-command driven. Keyboard-first. Zero mouse dependency. Fast for power users.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-glyph">[🌐]</div>
+      <h3>Transport Agnostic</h3>
+      <p>One protocol, many transports. LAN today, Bluetooth and mesh relay on the roadmap.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-glyph">[🛡]</div>
+      <h3>Local Ownership</h3>
+      <p>Identity keys and message history live on your device only. No account, no cloud.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-glyph">[🔁]</div>
+      <h3>Resilient Routing</h3>
+      <p>ACK + retry + dedup. Messages survive packet loss. Mesh relay keeps talking when direct fails.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="section" id="download">
+  <div class="section-header">
+    <span class="section-label">// download</span>
+    <h2 class="section-title">Pick your platform</h2>
+  </div>
+  <div class="download-grid">
+
+    <div class="download-card active" id="card-win">
+      <div class="dl-platform-icon">⊞</div>
+      <h3>Windows</h3>
+      <p class="dl-desc">Standalone .exe — no install, no runtime needed. Just run.</p>
+      <a href="#" class="btn btn-primary dl-btn" id="dl-win-btn">Download .exe</a>
+      <div class="dl-meta">
+        <span id="dl-win-version">v1.0.0</span>
+        <span class="dl-sep">·</span>
+        <span>x64</span>
+        <span class="dl-sep">·</span>
+        <span id="dl-win-date">—</span>
+      </div>
+    </div>
+
+    <div class="download-card soon" id="card-android">
+      <div class="dl-platform-icon">⊕</div>
+      <h3>Android</h3>
+      <p class="dl-desc">Native APK with full mesh relay support. In development.</p>
+      <a href="#" class="btn btn-ghost dl-btn">Coming Soon</a>
+      <div class="dl-meta">
+        <span>arm64</span>
+        <span class="dl-sep">·</span>
+        <span>v1.x</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="release-strip" id="release-strip" style="display:none">
+    <span class="release-label">Latest release</span>
+    <span id="release-tag" class="release-tag"></span>
+    <a href="#" id="release-link" target="_blank" class="release-link">View changelog ↗</a>
+  </div>
+</section>
+
+<!-- QUICKSTART -->
+<section class="section" id="quickstart">
+  <div class="section-header">
+    <span class="section-label">// quick start</span>
+    <h2 class="section-title">Up in three commands</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-cmd"><span class="prompt">$</span> offchat YourName</div>
+        <p>Launch with your nickname. Identity keys are generated on first run and stored locally.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-cmd"><span class="prompt">›</span> /online</div>
+        <p>List all peers discovered on your local network. No configuration needed.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-cmd"><span class="prompt">›</span> /connect &lt;device-id&gt;</div>
+        <p>Connect and start chatting — end-to-end encrypted from the first byte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-prompt">~/</span><span class="nav-name">offchat</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com" target="_blank" rel="noopener">Issues</a>
+    </div>
+    <div class="footer-copy">MIT License · No server · No tracking</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
