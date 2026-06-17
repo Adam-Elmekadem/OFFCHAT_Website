@@ -130,68 +130,108 @@
 })();
 
 
-/* ── Load Release Info from GitHub API ──────────────── */
+/* ── Load All Releases from GitHub API ──────────────── */
 (function () {
-  // Source code repo — change if you rename it
-  const SOURCE_REPO = 'Adam-Elmekadem/OFFCHAT';
-  const API_URL     = `https://api.github.com/repos/${SOURCE_REPO}/releases/latest`;
+  const SOURCE_REPO  = 'Adam-Elmekadem/OFFCHAT';
+  const ALL_API      = `https://api.github.com/repos/${SOURCE_REPO}/releases?per_page=20`;
   const RELEASES_URL = `https://github.com/${SOURCE_REPO}/releases`;
 
-  function applyRelease(version, exeUrl, releasedAt, releasePageUrl) {
-    const date = releasedAt
-      ? new Date(releasedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-      : '—';
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
 
+  function renderReleases(releases) {
+    const list = document.getElementById('releases-list');
+    if (!list) return;
+
+    if (!releases.length) {
+      list.innerHTML = '<div class="releases-loading">No releases yet.</div>';
+      return;
+    }
+
+    list.innerHTML = '';
+
+    releases.forEach((release, i) => {
+      const exeAsset = (release.assets ?? []).find(a => a.name.endsWith('.exe'));
+      const isLatest = i === 0;
+
+      const row = document.createElement('div');
+      row.className = 'release-row' + (isLatest ? ' release-row-latest' : '');
+
+      row.innerHTML = `
+        <div class="release-row-left">
+          ${isLatest ? '<span class="release-badge-latest">Latest</span>' : ''}
+          <span class="release-version">${release.tag_name}</span>
+          <span class="release-date">${fmtDate(release.published_at)}</span>
+        </div>
+        <div class="release-row-right">
+          ${exeAsset
+            ? `<a href="${exeAsset.browser_download_url}" class="btn ${isLatest ? 'btn-primary' : 'btn-outline'} btn-sm">
+                 ⊞ Download .exe
+               </a>`
+            : `<span class="release-no-asset">build pending…</span>`
+          }
+          <a href="${release.html_url}" target="_blank" rel="noopener" class="release-changelog-link">changelog ↗</a>
+        </div>
+      `;
+
+      list.appendChild(row);
+    });
+
+    // Update hero badge + hero button to latest
+    const latest = releases[0];
+    const latestExe = (latest.assets ?? []).find(a => a.name.endsWith('.exe'));
     const badge = document.getElementById('hero-version');
-    if (badge) badge.textContent = version;
+    if (badge) badge.textContent = latest.tag_name;
+    const heroBtn = document.getElementById('hero-win-btn');
+    if (heroBtn && latestExe) heroBtn.href = latestExe.browser_download_url;
 
-    const heroBtnWin = document.getElementById('hero-win-btn');
-    if (heroBtnWin && exeUrl) heroBtnWin.href = exeUrl;
-
-    const dlBtn = document.getElementById('dl-win-btn');
-    if (dlBtn && exeUrl) dlBtn.href = exeUrl;
-
-    const dlVer = document.getElementById('dl-win-version');
-    if (dlVer) dlVer.textContent = version;
-
-    const dlDate = document.getElementById('dl-win-date');
-    if (dlDate) dlDate.textContent = date;
-
+    // Release strip
     const strip = document.getElementById('release-strip');
     const tag   = document.getElementById('release-tag');
     const link  = document.getElementById('release-link');
     if (strip) {
       strip.style.display = 'inline-flex';
-      if (tag)  tag.textContent  = version;
-      if (link) link.href        = releasePageUrl ?? RELEASES_URL;
+      if (tag)  tag.textContent = latest.tag_name;
+      if (link) link.href       = RELEASES_URL;
     }
   }
 
-  // Try live GitHub API first
-  fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
+  function renderFallback(data) {
+    const list = document.getElementById('releases-list');
+    if (!list) return;
+    const date = fmtDate(data.released_at);
+    list.innerHTML = `
+      <div class="release-row release-row-latest">
+        <div class="release-row-left">
+          <span class="release-badge-latest">Latest</span>
+          <span class="release-version">${data.version ?? 'v1.0.0'}</span>
+          <span class="release-date">${date}</span>
+        </div>
+        <div class="release-row-right">
+          ${data.windows?.available && data.windows.url
+            ? `<a href="${data.windows.url}" class="btn btn-primary btn-sm">⊞ Download .exe</a>`
+            : `<span class="release-no-asset">build pending…</span>`}
+          <a href="${data.github_releases_url ?? RELEASES_URL}" target="_blank" rel="noopener" class="release-changelog-link">changelog ↗</a>
+        </div>
+      </div>
+    `;
+    const badge = document.getElementById('hero-version');
+    if (badge) badge.textContent = data.version ?? 'v1.0.0';
+  }
+
+  fetch(ALL_API, { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(release => {
-      const exeAsset = (release.assets ?? []).find(a => a.name.endsWith('.exe'));
-      applyRelease(
-        release.tag_name,
-        exeAsset?.browser_download_url ?? null,
-        release.published_at,
-        release.html_url,
-      );
-    })
+    .then(releases => renderReleases(releases))
     .catch(() => {
-      // Fallback: read local release-info.json (works during local dev / before first release)
       fetch('release-info.json')
         .then(r => r.json())
-        .then(data => {
-          applyRelease(
-            data.version ?? 'v1.0.0',
-            data.windows?.url ?? null,
-            data.released_at ?? null,
-            data.github_releases_url ?? RELEASES_URL,
-          );
-        })
-        .catch(() => { /* static fallback: UI shows defaults */ });
+        .then(data => renderFallback(data))
+        .catch(() => {
+          const list = document.getElementById('releases-list');
+          if (list) list.innerHTML = `<div class="releases-loading"><a href="${RELEASES_URL}" target="_blank">View releases on GitHub ↗</a></div>`;
+        });
     });
 })();
 

@@ -418,6 +418,100 @@ a:hover { color: var(--cyan); }
 }
 .release-link { color: var(--cyan); }
 
+/* ── Releases list ──────────────────────────────────── */
+.releases-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 760px;
+  margin-bottom: 1.25rem;
+}
+.releases-platform-icon {
+  font-size: 2rem;
+  color: var(--green);
+  flex-shrink: 0;
+}
+.releases-platform-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: .2rem;
+}
+.releases-platform-desc {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+.releases-list {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+}
+.releases-loading {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: .75rem 0;
+}
+.release-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .75rem 1.25rem;
+  transition: border-color .2s;
+}
+.release-row-latest {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green), var(--glow-g);
+}
+.release-row-left {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.release-badge-latest {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--green);
+  border-radius: 4px;
+  padding: 2px 6px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.release-version {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 0.9rem;
+}
+.release-date {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.release-row-right {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-shrink: 0;
+}
+.btn-sm {
+  padding: .35rem .9rem;
+  font-size: 0.75rem;
+}
+.release-changelog-link {
+  font-size: 0.72rem;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.release-no-asset {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
 /* ── Quick Start ────────────────────────────────────── */
 .steps {
   display: flex;

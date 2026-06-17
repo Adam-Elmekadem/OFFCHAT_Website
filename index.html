@@ -126,22 +126,21 @@
     <span class="section-label">// download</span>
     <h2 class="section-title">Pick your platform</h2>
   </div>
-  <div class="download-grid">
 
-    <div class="download-card active" id="card-win">
-      <div class="dl-platform-icon">⊞</div>
-      <h3>Windows</h3>
-      <p class="dl-desc">Standalone .exe — no install, no runtime needed. Just run.</p>
-      <a href="#" class="btn btn-primary dl-btn" id="dl-win-btn">Download .exe</a>
-      <div class="dl-meta">
-        <span id="dl-win-version">v1.0.0</span>
-        <span class="dl-sep">·</span>
-        <span>x64</span>
-        <span class="dl-sep">·</span>
-        <span id="dl-win-date">—</span>
-      </div>
+  <!-- Windows releases list (populated by JS) -->
+  <div class="releases-header">
+    <span class="releases-platform-icon">⊞</span>
+    <div>
+      <h3 class="releases-platform-title">Windows x64</h3>
+      <p class="releases-platform-desc">Standalone .exe — no install, no runtime needed. Run from any terminal.</p>
     </div>
+  </div>
+  <div id="releases-list" class="releases-list">
+    <div class="releases-loading">fetching releases…</div>
+  </div>
 
+  <!-- Android placeholder -->
+  <div class="download-grid" style="margin-top:2rem">
     <div class="download-card soon" id="card-android">
       <div class="dl-platform-icon">⊕</div>
       <h3>Android</h3>
@@ -153,13 +152,12 @@
         <span>v1.x</span>
       </div>
     </div>
-
   </div>
 
   <div class="release-strip" id="release-strip" style="display:none">
     <span class="release-label">Latest release</span>
     <span id="release-tag" class="release-tag"></span>
-    <a href="#" id="release-link" target="_blank" class="release-link">View changelog ↗</a>
+    <a href="#" id="release-link" target="_blank" class="release-link">View all releases ↗</a>
   </div>
 </section>
 
