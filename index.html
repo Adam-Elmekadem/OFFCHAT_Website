@@ -110,7 +110,12 @@
     <div class="feature-card">
       <div class="feature-glyph">[🛡]</div>
       <h3>Local Ownership</h3>
-      <p>Identity keys and message history live on your device only. No account, no cloud.</p>
+      <p>Identity keys and message history live on your device only. No account, no cloud, no tracking.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-glyph">[👤]</div>
+      <h3>Profile &amp; Status</h3>
+      <p>Set a bio and status (online / away / busy). Peers see your status update in real time — no server needed.</p>
     </div>
     <div class="feature-card">
       <div class="feature-glyph">[🔁]</div>
@@ -172,21 +177,28 @@
       <div class="step-num">01</div>
       <div class="step-body">
         <div class="step-cmd"><span class="prompt">$</span> offchat YourName</div>
-        <p>Launch with your nickname. Identity keys are generated on first run and stored locally.</p>
+        <p>Launch with your nickname. Identity keys are generated on first run and stored in <code>~/.offchat/yourname/</code>.</p>
       </div>
     </div>
     <div class="step">
       <div class="step-num">02</div>
       <div class="step-body">
-        <div class="step-cmd"><span class="prompt">›</span> /online</div>
-        <p>List all peers discovered on your local network. No configuration needed.</p>
+        <div class="step-cmd"><span class="prompt">›</span> peers appear automatically</div>
+        <p>No setup needed. Peers on the same LAN are discovered via UDP broadcast and listed with their status.</p>
       </div>
     </div>
     <div class="step">
       <div class="step-num">03</div>
       <div class="step-body">
-        <div class="step-cmd"><span class="prompt">›</span> /connect &lt;device-id&gt;</div>
-        <p>Connect and start chatting — end-to-end encrypted from the first byte.</p>
+        <div class="step-cmd"><span class="prompt">›</span> type <strong>1</strong> to open chat</div>
+        <p>Type a peer's number to start an encrypted chat. Press <kbd>Esc</kbd> to return to the peer list.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-cmd"><span class="prompt">›</span> /status away</div>
+        <p>Set your status to <em>online</em>, <em>away</em>, or <em>busy</em>. All peers see the change within 3 seconds.</p>
       </div>
     </div>
   </div>
